@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yusuf & Nazlı Albüm</title>
+<link rel="stylesheet" href="album.css">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #ffc0cb);
+    text-align: center;
+}
+
+header {
+    padding: 30px;
+    background: linear-gradient(135deg, #ff6eb4, #ff9eb5);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+/* 2 satır x 3 sütun grid */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, auto);
+    gap: 20px;
+    justify-items: center;
+    padding: 20px;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    width: 200px;
+}
+
+.photo-card:hover {
+    transform: scale(1.05);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 200px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.photo-card .desc {
+    margin: 10px 0 5px 0;
+    font-size: 14px;
+    color: #333;
+}
+
+.photo-card .reason {
+    font-size: 12px;
+    color: #ff2d95;
+    min-height: 18px; /* kayarken kutu kaymasın */
+    overflow: hidden;
+}
+#backButton {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff6eb4;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: transform 0.2s, background 0.3s;
+    z-index: 1000;
+}
+
+#backButton:hover {
+    background: #ff2d95;
+    transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Yusuf ❤️ Nazlı Albüm</h1>
+</header>
+
+<div class="gallery">
+    <div class="photo-card">
+        <img src="foto/1.jpg" alt="Foto 1">
+        <p class="desc">Sevgi dolu anımız 💖</p>
+        <p class="reason"></p>
+    </div>
+    <div class="photo-card">
+        <img src="foto/2.jpg" alt="Foto 2">
+        <p class="desc">Mutlu günlerimiz 🌹</p>
+        <p class="reason"></p>
+    </div>
+    <div class="photo-card">
+        <img src="foto/3.jpg" alt="Foto 3">
+        <p class="desc">Beraber geçirdiğimiz anlar ✨</p>
+        <p class="reason"></p>
+    </div>
+    <div class="photo-card">
+        <img src="foto/4.jpg" alt="Foto 4">
+        <p class="desc">Gülüşün en güzel anım 😍</p>
+        <p class="reason"></p>
+    </div>
+    <div class="photo-card">
+        <img src="foto/5.jpg" alt="Foto 5">
+        <p class="desc">Unutulmaz anılarımız 💕</p>
+        <p class="reason"></p>
+    </div>
+    <div class="photo-card">
+        <img src="foto/6.jpg" alt="Foto 6">
+        <p class="desc">Kalbim hep seninle ❤️</p>
+        <p class="reason"></p>
+    </div>
+</div>
+
+<!-- Geri Dön Butonu -->
+<a href="index.html" id="backButton">⬅️ Geri Dön</a>
+
+<script src="album.js">
+</script>
+
+<script>
+
+const reasons = [
+"Seninle her şey daha güzel ❤️","Gülüşün bana enerji veriyor 🌟","Elini tutmak dünyanın en güzel hissi ✨",
+"Sen yanımdayken zaman duruyor ⏳","Hayallerimizi birlikte kuruyoruz 🌹","Sen benim en güvenli limanım 🛟",
+"Beraber gülerken dünya küçülüyor 😍","Senin yanında kendim olabiliyorum 💖","Her sabah seni görmek mutluluk ☀️",
+// … (toplam 100 sebep buraya eklenebilir)
+];
+
+const photoCards = document.querySelectorAll(".photo-card");
+
+function showReason() {
+    photoCards.forEach(card => {
+        const reasonEl = card.querySelector(".reason");
+        const randomIndex = Math.floor(Math.random() * reasons.length);
+        reasonEl.innerText = reasons[randomIndex];
+    });
+}
+
+// Başlangıçta ve her 3 saniyede bir yeni sebep göster
+showReason();
+setInterval(showReason, 3000);
+</script>
+
+
+</body>
+</html>
